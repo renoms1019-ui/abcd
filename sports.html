@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>차민서의 스포츠 라운지</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: 특색 있는 스포츠 폰트(Teko)와 한글 폰트(Noto Sans KR) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Teko:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        sports: ['"Teko"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0f172a',
+                        cardbg: '#1e293b',
+                        accent: '#ccff00', // 역동적인 네온 옐로우/그린
+                        accentHover: '#b3e600'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        .sports-text {
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-up.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 텍스트 그라데이션 및 테두리 효과 */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px #ccff00;
+        }
+
+        /* 이미지 호버 줌 효과 */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.5s ease;
+        }
+        .img-zoom-container:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ccff00; 
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-black">
+
+    <nav class="fixed w-full bg-darkbg/90 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fas fa-bolt text-accent text-2xl"></i>
+                    <a href="#" class="text-3xl font-sports font-bold tracking-wider text-white">
+                        MINSEO<span class="text-accent">.SPORTS</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-300 hover:text-accent font-bold transition uppercase tracking-wider text-sm">My Profile</a>
+                    <a href="#favorites" class="text-gray-300 hover:text-accent font-bold transition uppercase tracking-wider text-sm">Favorites</a>
+                    <a href="#moments" class="text-gray-300 hover:text-accent font-bold transition uppercase tracking-wider text-sm">Moments</a>
+                    <a href="#connect" class="text-gray-300 hover:text-accent font-bold transition uppercase tracking-wider text-sm">Connect</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-accent hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- 모바일 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardbg border-t border-gray-800">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#about" class="block px-3 py-3 text-base font-bold text-gray-300 hover:text-accent hover:bg-gray-800 rounded">My Profile</a>
+                <a href="#favorites" class="block px-3 py-3 text-base font-bold text-gray-300 hover:text-accent hover:bg-gray-800 rounded">Favorites</a>
+                <a href="#moments" class="block px-3 py-3 text-base font-bold text-gray-300 hover:text-accent hover:bg-gray-800 rounded">Moments</a>
+                <a href="#connect" class="block px-3 py-3 text-base font-bold text-gray-300 hover:text-accent hover:bg-gray-800 rounded">Connect</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex items-center min-h-[90vh]">
+        <!-- 배경 장식 -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-darkbg via-darkbg to-transparent z-10"></div>
+            <img src="https://placehold.co/1920x1080/1e293b/475569?text=Stadium+Background" alt="배경" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-3xl fade-in-up">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="w-12 h-1 bg-accent"></span>
+                    <span class="text-accent font-bold tracking-widest uppercase text-sm">Welcome to my zone</span>
+                </div>
+                <h1 class="font-sports sports-text text-7xl md:text-9xl font-bold mb-2">
+                    BORN TO
+                </h1>
+                <h1 class="font-sports sports-text text-7xl md:text-9xl font-bold mb-6 text-outline">
+                    PLAY & WATCH
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 font-light mb-10 leading-relaxed max-w-2xl">
+                    경기장의 뜨거운 함성, 땀방울이 만들어내는 드라마. <br>
+                    스포츠가 주는 짜릿함을 기록하는 차민서의 공간입니다.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#moments" class="px-8 py-4 bg-accent text-black font-bold uppercase tracking-wider rounded hover:bg-accentHover transition transform hover:-translate-y-1 shadow-[0_0_15px_rgba(204,255,0,0.4)]">
+                        Explore Moments
+                    </a>
+                    <a href="#favorites" class="px-8 py-4 bg-transparent border-2 border-white text-white font-bold uppercase tracking-wider rounded hover:bg-white hover:text-black transition">
+                        My Teams
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-cardbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 relative">
+                    <div class="absolute -inset-4 border-2 border-accent rounded-xl transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="https://placehold.co/600x800/0f172a/ccff00?text=My+Sports+Profile" alt="내 사진" class="rounded-xl w-full object-cover shadow-2xl">
+                    <div class="absolute bottom-6 -right-6 bg-darkbg p-6 rounded-xl border border-gray-700 shadow-xl">
+                        <div class="text-4xl font-sports text-accent font-bold">10+</div>
+                        <div class="text-sm text-gray-400 font-bold uppercase tracking-wider">Years as a Fan</div>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2">
+                    <h2 class="font-sports text-5xl md:text-6xl font-bold mb-6"><span class="text-accent">FANATIC</span> PROFILE</h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        안녕하세요! 보는 것과 뛰는 것 모두 좋아하는 스포츠 열성 팬 차민서입니다. 
+                        주말이면 축구 유니폼을 입고 풋살을 즐기고, 평일 저녁엔 야구 중계를 보며 하루를 마무리합니다. 
+                        승패를 떠나 선수들이 보여주는 열정과 팀워크에 항상 영감을 받습니다.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="bg-darkbg p-6 rounded-xl border border-gray-800">
+                            <i class="fas fa-futbol text-3xl text-accent mb-4"></i>
+                            <h3 class="text-white font-bold text-xl mb-2">Main Sport</h3>
+                            <p class="text-gray-400 text-sm">축구 (보는 것 & 직접 뛰는 것 모두! 매주 주말 풋살 모임 참여 중)</p>
+                        </div>
+                        <div class="bg-darkbg p-6 rounded-xl border border-gray-800">
+                            <i class="fas fa-baseball text-3xl text-accent mb-4"></i>
+                            <h3 class="text-white font-bold text-xl mb-2">Second Sport</h3>
+                            <p class="text-gray-400 text-sm">야구 (KBO 리그 열혈 시청자, 스트레스 해소엔 역시 야구장 직관)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites" class="py-24 bg-darkbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <div class="text-center mb-16">
+                <h2 class="font-sports text-5xl md:text-7xl font-bold mb-4 uppercase">My <span class="text-outline">Favorites</span></h2>
+                <p class="text-gray-400 text-lg">가장 사랑하는 리그와 응원하는 팀들입니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Team 1 -->
+                <div class="bg-cardbg rounded-2xl p-8 border border-gray-800 hover:border-accent transition group cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-accent/10 rounded-bl-full -z-0 transition group-hover:scale-150 group-hover:bg-accent/20"></div>
+                    <div class="w-16 h-16 bg-darkbg rounded-full flex items-center justify-center mb-6 border border-gray-700 relative z-10">
+                        <i class="fas fa-futbol text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2 relative z-10">Premier League</h3>
+                    <p class="text-accent font-bold mb-4 relative z-10">Tottenham Hotspur</p>
+                    <p class="text-gray-400 text-sm leading-relaxed relative z-10">손흥민 선수의 활약을 보기 위해 주말 밤잠을 설치며 응원합니다. 빠른 역습과 다이내믹한 경기력이 매력적입니다.</p>
+                </div>
+
+                <!-- Team 2 -->
+                <div class="bg-cardbg rounded-2xl p-8 border border-gray-800 hover:border-accent transition group cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-accent/10 rounded-bl-full -z-0 transition group-hover:scale-150 group-hover:bg-accent/20"></div>
+                    <div class="w-16 h-16 bg-darkbg rounded-full flex items-center justify-center mb-6 border border-gray-700 relative z-10">
+                        <i class="fas fa-baseball text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2 relative z-10">KBO League</h3>
+                    <p class="text-accent font-bold mb-4 relative z-10">나의 최애 야구팀</p>
+                    <p class="text-gray-400 text-sm leading-relaxed relative z-10">퇴근 후 야구 중계를 틀어놓는 것이 일상입니다. 응원가 부르며 치맥을 즐기는 직관은 최고의 힐링입니다.</p>
+                </div>
+
+                <!-- Team 3 -->
+                <div class="bg-cardbg rounded-2xl p-8 border border-gray-800 hover:border-accent transition group cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-accent/10 rounded-bl-full -z-0 transition group-hover:scale-150 group-hover:bg-accent/20"></div>
+                    <div class="w-16 h-16 bg-darkbg rounded-full flex items-center justify-center mb-6 border border-gray-700 relative z-10">
+                        <i class="fas fa-basketball text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2 relative z-10">NBA</h3>
+                    <p class="text-accent font-bold mb-4 relative z-10">Golden State Warriors</p>
+                    <p class="text-gray-400 text-sm leading-relaxed relative z-10">스테픈 커리의 시원한 3점슛을 좋아합니다. 압도적인 공격 농구와 시스템을 구경하는 재미가 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="moments" class="py-24 bg-cardbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <h2 class="font-sports text-5xl md:text-7xl font-bold mb-2 uppercase">Sports <span class="text-accent">Moments</span></h2>
+                    <p class="text-gray-400 text-lg">경기장 직관 및 직접 뛰었던 순간들의 기록</p>
+                </div>
+                <button class="mt-4 md:mt-0 text-white hover:text-accent font-bold transition flex items-center gap-2">
+                    View All <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Moment 1 -->
+                <div class="group relative rounded-xl overflow-hidden img-zoom-container h-80">
+                    <img src="https://placehold.co/600x800/334155/ffffff?text=Stadium+Vibe" alt="직관" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                        <span class="inline-block px-3 py-1 bg-accent text-black text-xs font-bold uppercase rounded-full mb-2">Live Game</span>
+                        <h3 class="text-white font-bold text-xl mb-1">상암 월드컵 경기장 직관</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100">가을 바람 맞으며 즐겼던 완벽한 경기</p>
+                    </div>
+                </div>
+
+                <!-- Moment 2 -->
+                <div class="group relative rounded-xl overflow-hidden img-zoom-container h-80 lg:mt-8">
+                    <img src="https://placehold.co/600x800/1e293b/ccff00?text=Futsal+Match" alt="풋살" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                        <span class="inline-block px-3 py-1 bg-white text-black text-xs font-bold uppercase rounded-full mb-2">Playing</span>
+                        <h3 class="text-white font-bold text-xl mb-1">주말 오전 풋살 모임</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100">팀원들과 땀 흘린 후 마시는 시원한 음료수</p>
+                    </div>
+                </div>
+
+                <!-- Moment 3 -->
+                <div class="group relative rounded-xl overflow-hidden img-zoom-container h-80">
+                    <img src="https://placehold.co/600x800/0f172a/ffffff?text=Baseball+Park" alt="야구장" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                        <span class="inline-block px-3 py-1 bg-accent text-black text-xs font-bold uppercase rounded-full mb-2">Baseball</span>
+                        <h3 class="text-white font-bold text-xl mb-1">짜릿한 역전승의 순간</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100">9회말 2아웃, 포기하지 않는 열정</p>
+                    </div>
+                </div>
+
+                <!-- Moment 4 -->
+                <div class="group relative rounded-xl overflow-hidden img-zoom-container h-80 lg:mt-8">
+                    <img src="https://placehold.co/600x800/475569/ccff00?text=Sports+Gear" alt="스포츠 장비" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 group-hover:opacity-100 transition duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 transform translate-y-4 group-hover:translate-y-0 transition duration-300">
+                        <span class="inline-block px-3 py-1 bg-white text-black text-xs font-bold uppercase rounded-full mb-2">Collection</span>
+                        <h3 class="text-white font-bold text-xl mb-1">나의 유니폼 컬렉션</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-300 delay-100">시즌별로 모아가는 나만의 보물들</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="connect" class="py-24 bg-darkbg border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
+            <i class="fas fa-handshake text-5xl text-accent mb-6"></i>
+            <h2 class="font-sports text-5xl md:text-7xl font-bold mb-6 uppercase">Let's Talk <span class="text-outline">Sports</span></h2>
+            <p class="text-gray-400 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+                같은 팀을 응원하는 팬이신가요? 혹은 스포츠에 대해 이야기 나누는 것을 좋아하시나요? <br>
+                언제든 환영입니다. 아래 링크를 통해 소통해 주세요!
+            </p>
+            
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="#" class="w-16 h-16 rounded-full bg-cardbg border border-gray-700 flex items-center justify-center text-white text-2xl hover:bg-accent hover:text-black hover:border-accent transition transform hover:-translate-y-2">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-16 h-16 rounded-full bg-cardbg border border-gray-700 flex items-center justify-center text-white text-2xl hover:bg-accent hover:text-black hover:border-accent transition transform hover:-translate-y-2">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="w-16 h-16 rounded-full bg-cardbg border border-gray-700 flex items-center justify-center text-white text-2xl hover:bg-accent hover:text-black hover:border-accent transition transform hover:-translate-y-2">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <!-- 스포츠 팬 방명록 스타일 버튼 -->
+            <button onclick="showGuestbook()" class="px-10 py-5 bg-transparent border-2 border-accent text-accent font-bold uppercase tracking-widest rounded-full hover:bg-accent hover:text-black transition">
+                <i class="fas fa-pen-nib mr-2"></i> 방명록 남기기
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-cardbg py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <i class="fas fa-bolt text-accent"></i>
+                <span class="font-sports font-bold text-xl text-white tracking-wider">MINSEO.SPORTS</span>
+            </div>
+            <p class="text-gray-500 text-sm">
+                &copy; 2026 Cha Minseo. All rights reserved. <br class="md:hidden"> Designed for Sports Lovers.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 메시지 모달 -->
+    <div id="custom-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-cardbg border border-gray-700 rounded-xl shadow-2xl p-8 max-w-sm w-full mx-4 transform transition-all scale-95 opacity-0 text-center" id="modal-content">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-accent/20 mb-6 border border-accent/50">
+                <i class="fas fa-check text-accent text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-sports font-bold text-white mb-2" id="modal-title">알림</h3>
+            <p class="text-gray-400 mb-8" id="modal-message">메시지 내용</p>
+            <button type="button" onclick="closeModal()" class="w-full py-3 bg-accent text-black font-bold uppercase tracking-wider rounded hover:bg-accentHover transition focus:outline-none">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 모바일 메뉴 토글
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // 스크롤 페이드 인 효과 (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target); // 한 번만 실행
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+
+        // 커스텀 모달 로직 (alert 대체)
+        const modal = document.getElementById('custom-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalMessage = document.getElementById('modal-message');
+
+        function showModal(msg) {
+            modalMessage.innerHTML = msg; // HTML 태그 허용을 위해 innerHTML 사용
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // 방명록 버튼 클릭 함수
+        function showGuestbook() {
+            showModal('스포츠 방명록 서비스가 준비 중입니다! <br><span class="text-sm mt-2 block text-accent">곧 멋진 기능으로 찾아올게요.</span>');
+        }
+    </script>
+</body>
+</html>
